@@ -1,0 +1,44 @@
+
+#include <iostream>
+using namespace std;
+
+template <class T>
+void swapValues(T &a, T &b) {
+    T temp;
+    temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int x = 10, y = 20;
+    float p = 12.5, q = 25.5;
+    char a = 'A', b = 'B';
+
+    cout << "Before Swapping:" << endl;
+    cout << "Integer: " << x << " " << y << endl;
+    cout << "Float: " << p << " " << q << endl;
+    cout << "Character: " << a << " " << b << endl;
+
+    swapValues(x, y);
+    swapValues(p, q);
+    swapValues(a, b);
+
+    cout << "\nAfter Swapping:" << endl;
+    cout << "Integer: " << x << " " << y << endl;
+    cout << "Float: " << p << " " << q << endl;
+    cout << "Character: " << a << " " << b << endl;
+
+    return 0;
+}
+
+Output:-
+Before Swapping:
+Integer: 10 20
+Float: 12.5 25.5
+Character: A B
+
+After Swapping:
+Integer: 20 10
+Float: 25.5 12.5
+Character: B A
