@@ -1,0 +1,52 @@
+13. Student Record Management Using File Handling
+
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    int roll;
+    string name;
+    float marks;
+
+    ofstream fout("student.txt", ios::app);
+
+    cout << "Enter Roll Number: ";
+    cin >> roll;
+
+    cout << "Enter Name: ";
+    cin >> name;
+
+    cout << "Enter Marks: ";
+    cin >> marks;
+
+    fout << roll << " " << name << " " << marks << endl;
+    fout.close();
+
+    cout << "\nStudent Record Saved Successfully!\n";
+
+    ifstream fin("student.txt");
+
+    cout << "\nStudent Records:\n";
+
+    while (fin >> roll >> name >> marks)
+    {
+        cout << roll << " " << name << " " << marks << endl;
+    }
+
+    fin.close();
+
+    return 0;
+}
+
+Output:-
+Enter Roll Number: 101
+Enter Name: Rahul
+Enter Marks: 85
+
+Student Record Saved Successfully!
+
+Student Records:
+101 Rahul 85
